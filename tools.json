@@ -1,0 +1,202 @@
+[
+ {
+  "name": "Bedtime from wake time",
+  "unit": "hour (24h)",
+  "fields": [
+   {
+    "label": "Wake hour (e.g. 7.0)",
+    "default": 7.0
+   },
+   {
+    "label": "Sleep cycles",
+    "default": 5.0
+   },
+   {
+    "label": "Cycle minutes",
+    "default": 90.0
+   },
+   {
+    "label": "Minutes to fall asleep",
+    "default": 15.0
+   }
+  ],
+  "expr": "((a-(b*c+d)/60)%24+24)%24"
+ },
+ {
+  "name": "Wake time from bedtime",
+  "unit": "hour (24h)",
+  "fields": [
+   {
+    "label": "Bed hour (e.g. 23.0)",
+    "default": 23.0
+   },
+   {
+    "label": "Sleep cycles",
+    "default": 5.0
+   },
+   {
+    "label": "Cycle minutes",
+    "default": 90.0
+   },
+   {
+    "label": "Minutes to fall asleep",
+    "default": 15.0
+   }
+  ],
+  "expr": "(a+(b*c+d)/60)%24"
+ },
+ {
+  "name": "Total sleep from cycles",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Sleep cycles",
+    "default": 5.0
+   },
+   {
+    "label": "Cycle minutes",
+    "default": 90.0
+   }
+  ],
+  "expr": "a*b/60"
+ },
+ {
+  "name": "Sleep efficiency",
+  "unit": "%",
+  "fields": [
+   {
+    "label": "Time asleep (min)",
+    "default": 420.0
+   },
+   {
+    "label": "Time in bed (min)",
+    "default": 480.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Sleep debt this week",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Target per night (h)",
+    "default": 8.0
+   },
+   {
+    "label": "Average slept (h)",
+    "default": 6.9
+   },
+   {
+    "label": "Nights",
+    "default": 7.0
+   }
+  ],
+  "expr": "(a-b)*c"
+ },
+ {
+  "name": "Weekend catch-up needed",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Weekday debt (h)",
+    "default": 5.5
+   },
+   {
+    "label": "Weekend nights",
+    "default": 2.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Nap end time",
+  "unit": "hour (24h)",
+  "fields": [
+   {
+    "label": "Nap start hour (e.g. 13.5)",
+    "default": 13.5
+   },
+   {
+    "label": "Nap minutes",
+    "default": 25.0
+   }
+  ],
+  "expr": "(a+b/60)%24"
+ },
+ {
+  "name": "Caffeine cutoff hour",
+  "unit": "hour (24h)",
+  "fields": [
+   {
+    "label": "Bed hour (e.g. 23.0)",
+    "default": 23.0
+   },
+   {
+    "label": "Hours before bed",
+    "default": 8.0
+   }
+  ],
+  "expr": "((a-b)%24+24)%24"
+ },
+ {
+  "name": "Sleep midpoint",
+  "unit": "hour (24h)",
+  "fields": [
+   {
+    "label": "Bed hour (e.g. 23.5)",
+    "default": 23.5
+   },
+   {
+    "label": "Wake hour (e.g. 7.5)",
+    "default": 7.5
+   }
+  ],
+  "expr": "((a+(((b-a)%24+24)%24)/2)%24)"
+ },
+ {
+  "name": "Time in bed needed",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Target asleep (h)",
+    "default": 7.5
+   },
+   {
+    "label": "Sleep efficiency (%)",
+    "default": 88.0
+   }
+  ],
+  "expr": "a/(b/100)"
+ },
+ {
+  "name": "Schedule shift per day",
+  "unit": "min/day",
+  "fields": [
+   {
+    "label": "Total shift needed (min)",
+    "default": 90.0
+   },
+   {
+    "label": "Days to shift",
+    "default": 6.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Annual hours asleep",
+  "unit": "hours/year",
+  "fields": [
+   {
+    "label": "Sleep per night (h)",
+    "default": 7.5
+   },
+   {
+    "label": "Nights per year",
+    "default": 365.0
+   }
+  ],
+  "expr": "a*b"
+ }
+]
